@@ -1,0 +1,98 @@
+header:
+  version: 1
+
+build_system: openembedded
+machine: raspberrypi5
+distro: poky
+target: core-image-minimal
+  
+repos:
+  openembedded-core:
+    url: https://git.openembedded.org/openembedded-core
+    path: layers/openembedded-core
+    branch: scarthgap
+    layers:
+      meta:
+
+  bitbake:
+    url: https://git.openembedded.org/bitbake
+    path: layers/openembedded-core/bitbake
+    tag: 2024-04.13-scarthgap
+    layers:
+      bitbake: excluded
+
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    path: layers/meta-yocto
+    branch: scarthgap
+    layers:
+      meta-poky:
+      meta-yocto-bsp:
+
+  meta-openembedded:
+    url: https://git.openembedded.org/meta-openembedded
+    path: layers/meta-openembedded
+    branch: scarthgap
+    layers:
+      meta-oe:
+      meta-python:
+      meta-networking:
+      meta-filesystems:
+
+  meta-arm:
+    url: https://git.yoctoproject.org/meta-arm
+    path: layers/meta-arm
+    branch: scarthgap
+    layers:
+      meta-arm:
+      meta-arm-toolchain:
+
+  meta-raspberry:
+    url: https://git.yoctoproject.org/meta-raspberrypi
+    path: layers/meta-raspberry
+    branch: scarthgap
+
+local_conf_header:
+  IMAGE_INSTALL_append: |
+    #IMAGE_INSTALL:append = "\
+    #  alsa-utils \
+    #  bluez5 \
+    #  e2fsprogs \
+    #  evtest \
+    #  canutils \
+    #  docker-compose \
+    #  gptfdisk \
+    #  i2c-tools \
+    #  iperf3 \
+    #  iw \
+    #  kernel-modules \
+    #  linux-firmware \
+    #  minicom \
+    #  packagegroup-core-full-cmdline \
+    #  parted \
+    #  pciutils \
+    #  ppp \
+    #  usbutils \
+    #  wpa-supplicant \
+    #  libgpiod \
+    #  libgpiod-dev \
+    #  libgpiod-tools \
+    #"
+
+    #DISTRO_FEATURES: |
+    #  INIT_MANAGER = "systemd"
+    #  DISTRO_FEATURES:append = " systemd"
+    #  VIRTUAL-RUNTIME_init_manager = "systemd"
+
+    #wic_img: |
+    #  IMAGE_FSTYPES += "wic"
+    #  WKS_FILE = "tiny.wks"
+
+  config_root_passwd: |
+    INHERIT += "extrausers"
+
+    # Set root password to "root" (example). Change this to something better.
+    EXTRA_USERS_PARAMS = "\
+        usermod -p '\$6\$6SPktplQcu1Kdbed\$DYfkj5vlMMpIWZ2sjtsZCnzw37ZhPxYqtEp4IfsPxNSIFH5LVNIfHdPbBSO3N2V9RVD3q94O9OnA84H67cV1K1' root; \
+    "
+
