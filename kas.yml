@@ -3,8 +3,8 @@ header:
 
 build_system: openembedded
 machine: raspberrypi5
-distro: poky
-target: core-image-minimal
+distro: benchouille
+target: benchouille-img
   
 repos:
   openembedded-core:
@@ -21,13 +21,18 @@ repos:
     layers:
       bitbake: excluded
 
-  meta-yocto:
-    url: https://git.yoctoproject.org/meta-yocto
-    path: layers/meta-yocto
-    branch: scarthgap
+  #meta-yocto:
+  #  url: https://git.yoctoproject.org/meta-yocto
+  #  path: layers/meta-yocto
+  #  branch: scarthgap
+  #  layers:
+  #    meta-poky:
+  #    meta-yocto-bsp:
+
+  meta-benchouille:
+    path: layers/meta-benchouille
     layers:
-      meta-poky:
-      meta-yocto-bsp:
+      meta-benchouille :
 
   meta-openembedded:
     url: https://git.openembedded.org/meta-openembedded
@@ -92,6 +97,7 @@ local_conf_header:
     INHERIT += "extrausers"
 
     # Set root password to "root" (example). Change this to something better.
+    # To generate a new password, use the mkpasswd -m sha-512 "password" command
     EXTRA_USERS_PARAMS = "\
         usermod -p '\$6\$6SPktplQcu1Kdbed\$DYfkj5vlMMpIWZ2sjtsZCnzw37ZhPxYqtEp4IfsPxNSIFH5LVNIfHdPbBSO3N2V9RVD3q94O9OnA84H67cV1K1' root; \
     "

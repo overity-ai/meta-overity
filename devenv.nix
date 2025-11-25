@@ -4,5 +4,6 @@
 		kas
 		bmaptool
 		mkpasswd
+		tree
 	];
 }
