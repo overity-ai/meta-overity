@@ -3,3 +3,4 @@ meta-openembedded/
 meta-raspberry/
 meta-yocto/
 openembedded-core/
+meta-onnxruntime/

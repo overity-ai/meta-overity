@@ -57,8 +57,13 @@ repos:
     path: layers/meta-raspberry
     branch: scarthgap
 
+  meta-onnxruntime:
+    url: https://github.com/NobuoTsukamoto/meta-onnxruntime.git
+    path: layers/meta-onnxruntime
+    branch: scarthgap
+
 local_conf_header:
-  IMAGE_INSTALL_append: |
+  #IMAGE_INSTALL_append: |
     #IMAGE_INSTALL:append = "\
     #  alsa-utils \
     #  bluez5 \
