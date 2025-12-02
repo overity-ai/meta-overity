@@ -3,8 +3,8 @@ header:
 
 build_system: openembedded
 machine: raspberrypi5
-distro: benchouille
-target: benchouille-img
+distro: overity
+target: overity-img
   
 repos:
   openembedded-core:
@@ -29,10 +29,10 @@ repos:
   #    meta-poky:
   #    meta-yocto-bsp:
 
-  meta-benchouille:
-    path: layers/meta-benchouille
+  meta-overity:
+    path: layers/meta-overity
     layers:
-      meta-benchouille :
+      meta-overity:
 
   meta-openembedded:
     url: https://git.openembedded.org/meta-openembedded
@@ -61,6 +61,11 @@ repos:
     url: https://github.com/NobuoTsukamoto/meta-onnxruntime.git
     path: layers/meta-onnxruntime
     branch: scarthgap
+
+  #meta-python-ai:
+  #  url: https://github.com/zboszor/meta-python-ai.git
+  #  path: layers/meta-python-ai
+  #  branch: scarthgap
 
 local_conf_header:
   #IMAGE_INSTALL_append: |
@@ -97,6 +102,10 @@ local_conf_header:
     #wic_img: |
     #  IMAGE_FSTYPES += "wic"
     #  WKS_FILE = "tiny.wks"
+    #
+
+  set_hostname: |
+    hostname = "overity-bench"
 
   config_root_passwd: |
     INHERIT += "extrausers"
